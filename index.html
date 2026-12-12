@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4f46e5"><meta name="description" content="StudyMate helps college students organise assignments, study sessions and daily tasks.">
+  <title>StudyMate – Your Smart Student Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" aria-label="StudyMate dashboard"><span class="brand-mark">S</span><span>Study<span class="brand-accent">Mate</span><small>YOUR STUDY SPACE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+      <button class="nav-item" data-page="assignments"><span class="nav-icon">▤</span>Assignment Manager</button>
+      <button class="nav-item" data-page="planner"><span class="nav-icon">◷</span>Study Planner</button>
+      <button class="nav-item" data-page="todos"><span class="nav-icon">☑</span>To-Do List</button>
+      <button class="nav-item" data-page="alerts"><span class="nav-icon">⚑</span>Deadline Alerts <span class="nav-count" id="alert-count">0</span></button>
+      <button class="nav-item" data-page="progress"><span class="nav-icon">▥</span>Progress Tracker</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="nav-label">PREFERENCES</div><button class="nav-item" data-page="profile"><span class="nav-icon">⚙</span>Profile & Settings</button><div class="sidebar-note"><span class="note-icon">✦</span><p>Small steps every day lead to big results.</p></div><div class="sidebar-user"><div class="avatar" id="side-avatar">S</div><div><strong id="side-name">Student</strong><small id="side-college">Your study space</small></div></div></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Open navigation">☰</button><div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="page-title">Dashboard</strong></div><div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☾</button><button class="profile-chip" data-go="profile"><span class="avatar small" id="top-avatar">S</span><span id="top-name">Student</span><span class="chevron">⌄</span></button></div></header>
+    <div class="content" id="content" tabindex="-1"></div>
+    <footer class="footer">StudyMate <span>·</span> Your goals, one study session at a time.</footer>
+  </main>
+</div>
+<div class="overlay" id="modal-overlay" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><p class="eyebrow" id="modal-eyebrow">STUDYMATE</p><h2 id="modal-title">Add item</h2></div><button class="icon-btn" id="modal-close" aria-label="Close dialog">×</button></div><form id="modal-form"><div id="modal-fields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button><button type="submit" class="btn btn-primary" id="modal-submit">Save</button></div></form></section></div>
+<div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+<script src="app.js"></script>
+</body></html>
